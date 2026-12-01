@@ -1,0 +1,11 @@
+{
+  "name": "hugoxk-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/build.mjs && python3 deploy/docs-web.py"
+  },
+  "dependencies": { "marked": "^18.2.0" },
+  "engines": { "node": ">=22" }
+}
