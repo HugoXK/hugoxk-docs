@@ -102,6 +102,12 @@ Remove any conflicting A/AAAA/CNAME record for the same names. After DNS
 resolves to GitHub, enable **Enforce HTTPS** in each repository's Pages
 settings; GitHub issues the certificate automatically.
 
+> **Important:** if you change DNS *after* the custom domain was added, GitHub
+> keeps retrying the certificate against the old DNS answer and can stay stuck
+> for days. Remove the custom domain from the Pages settings and add it again;
+> the `https_certificate` state goes back to `new` and Let's Encrypt issuance
+> starts immediately. This is exactly what unblocked this migration.
+
 `scripts/cloudflare-dns.py` performs the same change through the Cloudflare
 API. It is a dry run unless `--apply` is passed:
 
