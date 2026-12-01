@@ -102,6 +102,16 @@ Remove any conflicting A/AAAA/CNAME record for the same names. After DNS
 resolves to GitHub, enable **Enforce HTTPS** in each repository's Pages
 settings; GitHub issues the certificate automatically.
 
+`scripts/cloudflare-dns.py` performs the same change through the Cloudflare
+API. It is a dry run unless `--apply` is passed:
+
+```sh
+CF_API_TOKEN=... python3 scripts/cloudflare-dns.py
+CF_API_TOKEN=... python3 scripts/cloudflare-dns.py --apply
+```
+
+The token needs **Zone → DNS → Edit** for `hugoxk.online`.
+
 ### Temporary fallback
 
 The old `docs-<product>.hugoxk.online` sites can stay online during the DNS
