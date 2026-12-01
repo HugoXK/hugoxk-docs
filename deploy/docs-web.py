@@ -22,9 +22,9 @@ ROOT = Path(os.environ.get("DOCS_ROOT", Path(__file__).resolve().parent.parent /
 PORT = int(os.environ.get("DOCS_PORT", "8820"))
 HOST_MAP = {}
 for _product in ("janus", "latent", "lares", "daythread"):
-    # `docs-<product>` is covered by the *.hugoxk.online edge certificate and is
-    # the canonical host. `docs.<product>` is kept for when the two-label
-    # certificate is available.
+    # `docs.<product>` is the canonical GitHub Pages custom domain. The
+    # `docs-<product>` alias is kept so the tunnel fallback keeps working until
+    # the DNS cutover is fully retired.
     HOST_MAP[f"docs-{_product}.hugoxk.online"] = _product
     HOST_MAP[f"docs.{_product}.hugoxk.online"] = _product
 TYPES = {
